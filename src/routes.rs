@@ -23,7 +23,6 @@ pub async fn set_inventory(
     if payload.user_id == Uuid::nil() {
         return Err(AppError::NotAllowed);
     }
-
     let mut state = state
         .write()
         .map_err(|_| AppError::InternalServerError("Lock error".to_string()))?;

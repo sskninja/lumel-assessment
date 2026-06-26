@@ -15,6 +15,12 @@ use uuid::Uuid;
         (status = 403, description = "Not allowed")
     )
 )]
+
+// So in real systems i would fetch the role and permisions form the extractir middleware and then check if the user ahs the permisiion for the setting up the inventory
+//or not , if the permision check is there then i extract the user_id -> check permisions from the implemented hashmap based on the role -> then iupdate the api
+// For the expiration scenario i will use the jwt token extraced from the header and then will have the expiration time for that 5 min ,se in a env , and will check the claims
+//and authorize using the jwt for that scenaio since ia have too less time to implement the claims and jwt authorization middle i just kept it simple.
+
 pub async fn set_inventory(
     State(state): State<SharedState>,
     Json(payload): Json<SetInventory>,
